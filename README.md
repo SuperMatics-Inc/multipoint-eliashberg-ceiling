@@ -1,4 +1,5 @@
 # A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches
+Research record: [A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches](https://supermatics.io/research/multipoint-eliashberg-ceiling).
 
 `paper/main.tex` and `paper/refs.bib` are the source of the preprint. The paper is [10.5281/zenodo.24374032](https://doi.org/10.5281/zenodo.24374032), with [replay supplement 10.5281/zenodo.24374034](https://doi.org/10.5281/zenodo.24374034) and this [source repository](https://github.com/SuperMatics-Inc/multipoint-eliashberg-ceiling). It strengthens the published predecessor [10.5281/zenodo.24372930](https://doi.org/10.5281/zenodo.24372930) and relies on the sharp scalar result of the finite-band companion [preprint](https://doi.org/10.5281/zenodo.24364879) and its [supplement](https://doi.org/10.5281/zenodo.24364881). The preprint has not been peer reviewed.
 
