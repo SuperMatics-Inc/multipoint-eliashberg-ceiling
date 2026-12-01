@@ -36,19 +36,19 @@ plt.rcParams.update(
 
 
 def argument_map():
-    fig, ax = plt.subplots(figsize=(7.4, 2.55))
-    ax.set_xlim(0, 7.4)
-    ax.set_ylim(0, 2.35)
+    fig, ax = plt.subplots(figsize=(7.4, 2.35))
+    ax.set_xlim(0, 8.6)
+    ax.set_ylim(0, 2.7)
     ax.axis("off")
 
     boxes = [
-        (0.10, "Branch class", "finite reciprocal\nchannels; centered or\ncausal shifted branch", "#EAF3F8", COLORS["blue"]),
-        (1.95, "Normal weights", "$b_{n,x}$ by channel\nand frequency", "#EAF5F1", COLORS["green"]),
-        (3.80, "Moment norm", "$\\mathcal{M}$ with norm $\\rho$;\nexact rational reserve", "#FBF4E5", COLORS["orange"]),
-        (5.65, "Linear onset", "$k_B T_{\\mathrm{lin}} < C_{21}\\sqrt{\\rho}$", "#F9ECE8", COLORS["vermillion"]),
+        (0.08, 1.46, "Branch class", "Centered or causal shifted\nbranch constrains $b_{n,x}$", "#EAF3F8", COLORS["blue"]),
+        (3.10, 1.46, "Folded edge bound", "Uses normal weights $b_{n,x}$\nExact rational reserve", "#EAF5F1", COLORS["green"]),
+        (3.10, 0.12, "Moment norm", "Spectral measures and\nchannel heights set $\\rho=\\|\\mathcal{M}\\|$", "#FBF4E5", COLORS["orange"]),
+        (6.12, 0.79, "Linear onset", "$\\tau_{\\mathrm{lin}} < C_{21}\\sqrt{\\rho}$", "#F9ECE8", COLORS["vermillion"]),
     ]
-    width, y, height = 1.62, 0.48, 1.34
-    for x, title, detail, face, edge in boxes:
+    width, height = 2.40, 1.12
+    for x, y, title, detail, face, edge in boxes:
         ax.add_patch(
             FancyBboxPatch(
                 (x, y),
@@ -62,7 +62,7 @@ def argument_map():
         )
         ax.text(
             x + width / 2,
-            y + 0.94,
+            y + 0.84,
             title,
             ha="center",
             va="center",
@@ -72,7 +72,7 @@ def argument_map():
         )
         ax.text(
             x + width / 2,
-            y + 0.43,
+            y + 0.35,
             detail,
             ha="center",
             va="center",
@@ -80,11 +80,15 @@ def argument_map():
             linespacing=1.2,
         )
 
-    for left, right in ((1.76, 1.90), (3.61, 3.75), (5.46, 5.60)):
+    for start, end in (
+        ((2.56, 2.02), (3.02, 2.02)),
+        ((5.58, 2.02), (6.04, 1.57)),
+        ((5.58, 0.68), (6.04, 1.13)),
+    ):
         ax.add_patch(
             FancyArrowPatch(
-                (left, 1.15),
-                (right, 1.15),
+                start,
+                end,
                 arrowstyle="-|>",
                 mutation_scale=11,
                 linewidth=1.2,

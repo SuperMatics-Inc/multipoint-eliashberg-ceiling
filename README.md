@@ -6,12 +6,15 @@ This paper bounds the linear pairing-onset temperature of a reciprocal reduced E
 
 **Results at a glance**
 
+Here $T_{\rm lin}$ is the linear pairing-onset temperature, $k_B$ is Boltzmann's constant, and $\tau_{\rm lin}=k_B T_{\rm lin}$ and $\tau=k_B T$ are temperatures in energy units. $\mathcal M$ is the reciprocal retarded moment matrix, and $C_\infty\approx0.18272624777$ is the sharp scalar coefficient used for comparison. DOS means density of states, and PSD means positive semidefinite. At centered Matsubara index $n$, $s_n$ is the width and $w_n=2n+1$ is the frequency weight. For a shifted channel $x$, $Z_x(z)=z-\Sigma_x(z)$, where $z$ is complex frequency, $\Sigma_x$ is the channel self-energy, and $\xi$ is radial energy.
+
 | Result | Conditions | Status and location |
 | :-- | :-- | :-- |
-| $\tau_{\rm lin}<C_{21}\sqrt{\rho}$, with $C_{21}=\sqrt{377/250}/(2\pi)$ and $0<\rho=\|\mathcal M\|<\infty$ measured in height measure | Finitely many positive-height channels; fixed measurable DOS profiles between zero and essential height; nonnegative reciprocal positive-energy measures; energy-independent radial vertices; a positive reflected branch solving the matched imaginary equation; centered even DOS with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing, or shifted channel propagators $[Z_x(z)-\xi]^{-1}$ with holomorphic upper-half-plane self-maps $Z_x$; all normal rows, including zero transfer, bounded at each tested temperature but no uniform-in-temperature bound; a larger normal kernel is allowed only when its extra normal cost dominates the pairing envelope after odd folding; bounded PSD pairing-only subtraction is allowed; symmetry-sector use preserves that sector in both propagator and envelope | **PROVED**; finite covering **CERTIFIED**. Theorem 1; Appendices A, B and C |
-| 160 finite centered two-channel normal solves at $\tau=C_\infty$ and unit moment norm | Flat DOS, one flat and one box, unequal boxes, shells, and random reciprocal moment matrices; normal/pair cutoffs 64/32, 96/48, and 160/80. The late cutoff difference is empirical, not a rigorous error bound. The known flat-DOS theorem rules out the tiny equal-flat excess as a counterexample. | **NUMERICAL**. Section 4; Table 2 |
+| $\tau_{\rm lin}<C_{21}\sqrt{\rho}$, with $C_{21}=\sqrt{377/250}/(2\pi)$ and $0<\rho=\lVert\mathcal M\rVert<\infty$ in height measure | Finitely many positive-height channels; each fixed measurable DOS profile lies between zero and its essential height; nonnegative reciprocal positive-energy spectral measures; energy-independent radial vertices; an actual positive reflected branch solving the matched imaginary equation; centered even DOS with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing, or shifted channel propagators $[Z_x(z)-\xi]^{-1}$ with holomorphic upper-half-plane self-maps $Z_x$; all normal rows, including zero transfer, bounded at each tested temperature but no uniform-in-temperature bound; a larger normal kernel is allowed only when its extra normal cost dominates the pairing envelope after odd folding; bounded PSD pairing-only subtraction is allowed; symmetry-sector use preserves that sector in both propagator and envelope | **PROVED**; finite covering **CERTIFIED**. Theorem 1; Appendices A, B and C |
+| Finite search at $\tau=C_\infty$ and unit moment norm | Centered two-channel solves covering flat profiles, one flat and one box, unequal boxes, shells, and random reciprocal moment matrices. All 160 cases ran at 64/32 (normal/pair cutoffs); only the eight largest coarse gains were refined at 96/48 and 160/80. The equal-flat gain exceeded one only at 64/32, and the sharp flat-DOS theorem rules it out as a counterexample. Cutoff differences are empirical, not rigorous error bounds. Finite Pick positivity is necessary only and does not certify full causality. | **NUMERICAL**. Section 4; Table 2 |
 | Optimal coupled coefficient and full shifted-versus-centered comparison | Beyond the proved upper bound and finite searches | **OPEN**. Sections 4 and 5 |
-Readable manuscript build: the `origin/main` PDF has 7 pages; this local revision has 9 pages. The reviewed PDF is `_readable/main.pdf` (157,102 bytes; SHA-256 `5af5fddc5c1a2851ca48bd7c3d57559e20645e2394f70892dbb7f032e0b1fbaa`), built with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795046400`. The PDF is intentionally untracked.
+
+[Download the manuscript PDF](paper/main.pdf) (9 pages; 153,170 bytes; SHA-256 `844e0abbb4092196875e586347a66703cd0482b549223b4b376cda6cadf09b02`). See [BUILD.txt](BUILD.txt) for the pinned build command.
 
 Research record: [A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches](https://supermatics.io/research/multipoint-eliashberg-ceiling).
 
@@ -38,17 +41,17 @@ Normal frequency rows are bounded separately at each tested temperature, not uni
 
 | Path | Contents |
 | :-- | :-- |
-| `paper/` | Released manuscript source `main.tex` and its bibliography `refs.bib` |
+| `paper/` | Manuscript PDF `main.pdf`, source `main.tex`, bibliography `refs.bib`, and figure sources and exports |
 | `replay/` | The complete reviewed source bundle, byte for byte, with its pin manifests `PINS.json` and `SOURCE-PINS.json` |
 | `replay/OPTIMUM2/` | `replay.py`, `independent.py`, `Finite.lean`, `RIGOR.md`, `closure.json`, the numerical search `search.py` with its `SEARCH.json` and `SEARCH.txt` |
 | `replay/SHARP-Q2/`, `replay/CENTERED-GAP/`, `replay/GENERAL/`, `replay/OPTIMUM/` | Inherited analytic inputs and the earlier note that the replays read at these sibling paths |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | An empty-dependency Lean package pinning Lean 4.35.0 |
 
-`replay/main.tex`, `replay/refs.bib` and `replay/main.pdf` are the admitted pre-DOI source and its build (SHA-256 `17097afada28b456c70a07cecf6aa1ea6fc98b358ff8baa4bd9cb9a7459cce6e`, `c0031a8c9ec50d8c24b538d590fef28a0d21c8d38ad31264ad70c0a12342275e` and `393ab67e5b3918eae19b56553e8c1b8037f73e828c256bf52a047e260b488ca5`); they remain byte for byte so that their admission pins stay valid. `paper/main.tex` adds a plain-language Overview, a scope-preserving results table, a proof sketch and two figures before the technical introduction. It keeps the original theorem-like statements and organizes the existing lower-side search, evidence discussion, Poisson result and derivations for the readable presentation. A comparison with `origin/main` extracts both theorem-like environments, normalizes whitespace and references, and finds an empty diff; the mathematical coefficient and hypotheses are unchanged. `paper/refs.bib` differs from `replay/refs.bib` only by the existing `dolgov` entry for the cited comparison. The `replay/OPTIMUM2/verify.py` and `clean_copy.py` drivers are Windows-host tools with hard-coded local paths. They are kept unchanged; the commands below are their portable equivalent.
+`replay/main.tex`, `replay/refs.bib` and `replay/main.pdf` are the admitted pre-DOI source and its build (SHA-256 `17097afada28b456c70a07cecf6aa1ea6fc98b358ff8baa4bd9cb9a7459cce6e`, `c0031a8c9ec50d8c24b538d590fef28a0d21c8d38ad31264ad70c0a12342275e` and `393ab67e5b3918eae19b56553e8c1b8037f73e828c256bf52a047e260b488ca5`); they remain byte for byte so that their admission pins stay valid. `paper/refs.bib` differs from `replay/refs.bib` only by the `dolgov` entry for the cited comparison. The `replay/OPTIMUM2/verify.py` and `clean_copy.py` drivers are Windows-host tools with hard-coded local paths. The commands below are their portable equivalent.
 
 ## Replay
 
-The two Python replays use only the standard library. From a **clean checkout** with Python 3.12, Lean 4.35.0 and Tectonic on `PATH`, run the following from the repository root. Each base replay and the Lean file must exit 0. Each of the 14 named mutants (nine for `replay.py`, five for `independent.py`) must exit 1 with a named `REJECT:` guard. The Tectonic build must exit 0; independent builds can differ in PDF metadata.
+The two Python replays use only the standard library. From a **clean checkout** with Python 3.12, Lean 4.35.0 and Tectonic 0.17.0 on `PATH`, run the following from the repository root. Each base replay and the Lean file must exit 0. Each of the 14 named mutants (nine for `replay.py`, five for `independent.py`) must exit 1 with a named `REJECT:` guard. The Tectonic build must exit 0. It uses a temporary output directory unless `PAPER_BUILD_DIR` is set to an absolute path.
 
 ```sh
 set -eu
@@ -91,9 +94,10 @@ lean Finite.lean
 printf 'PASS Lean Finite.lean (exit 0)\n'
 
 cd ../../paper
-mkdir -p ../_readable
-tectonic -X compile main.tex --keep-logs --outdir ../_readable
-printf 'PASS Tectonic (exit 0)\n'
+build_dir=${PAPER_BUILD_DIR:-$(mktemp -d)}
+mkdir -p "$build_dir"
+tectonic -X compile main.tex --keep-logs --outdir "$build_dir"
+printf 'PASS Tectonic (exit 0): %s/main.pdf\n' "$build_dir"
 ```
 
 ## Licenses and provenance
