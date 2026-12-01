@@ -7,7 +7,10 @@
 - The search summary distinguishes 160 coarse solves at 64/32 from eight refinements at 96/48 and 160/80. The equal-flat excess occurred only at 64/32. It is not a counterexample by the sharp flat-DOS theorem; cutoff differences and finite Pick positivity do not certify an infinite-frequency result or causal continuation. The replay inputs and outputs are unchanged.
 - The proved row now states the two-sided DOS profile bound, and the overview and README define their symbols before the results table. The limited search dates and no-priority qualification remain in the paper.
 - CI writes PDF text to a file and checks the extraction exit status before grepping for the same citation. Rebuilds use a temporary output directory, separate from the shipped PDF.
-- Pages: 7 in the `origin/main` manuscript build and 9 in the shipped manuscript. `paper/main.pdf` is tracked (153,170 bytes; SHA-256 `844e0abbb4092196875e586347a66703cd0482b549223b4b376cda6cadf09b02`). The pre-DOI PDF `replay/main.pdf` is unchanged. Page renders are local only.
+- Round-two review: the baseline normal kernel and attractive pairing envelope share a transfer. Any larger total normal kernel must dominate the envelope after odd folding, but the increment need only add nonnegative normal cost. The ceiling uses the envelope moment norm. The clarification of Section 1 of `replay/OPTIMUM2/RIGOR.md` is in the adjacent `RIGOR-CLARIFICATION.md`, linked from the README; the admitted proof note, both replay pin files, and their receipts stay byte-identical.
+- Both README OPEN rows and the manuscript's OPEN row point to Appendix D. Section 4 also points there and explains why the two-frequency relaxation does not compare actual branches. Defined the plot norm, the transition temperature in the multiband comparison, and the Poisson densities; used the existing `p_m` in the residual monotonicity argument.
+- `LICENSE` and `README.md` agree: the manuscript and both figure export formats are CC-BY-4.0, and the figure generator remains Apache-2.0.
+- Pages: 7 in the `origin/main` manuscript build and 9 in the shipped manuscript. `paper/main.pdf` is tracked (154,146 bytes; SHA-256 `0555f39014fac1515280c6b38ba36b0ad3486df071ca27c41127c3a9abdf3f74`). The pre-DOI PDF `replay/main.pdf` is unchanged. Page renders are local only.
 
 ## Figures and sources
 

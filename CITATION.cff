@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the paper and its replay supplement."
-# Repository manuscript: paper/main.pdf (9 pages; 153170 bytes).
-# SHA-256: 844e0abbb4092196875e586347a66703cd0482b549223b4b376cda6cadf09b02
+# Repository manuscript: paper/main.pdf (9 pages; 154146 bytes).
+# SHA-256: 0555f39014fac1515280c6b38ba36b0ad3486df071ca27c41127c3a9abdf3f74
 title: "Replay supplement for A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches"
 type: software
 version: 1.0.0

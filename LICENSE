@@ -1,6 +1,10 @@
-Scope: Apache-2.0 applies to replay code, finite Lean files and proof documentation.
-Exception: paper/main.tex, paper/refs.bib, replay/main.tex, replay/refs.bib and
-replay/main.pdf are licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0):
+Scope: Apache-2.0 applies to replay code, finite Lean files, proof documentation,
+and the figure generator paper/figures/build_figures.py.
+Exception: paper/main.tex, paper/refs.bib, paper/main.pdf, replay/main.tex,
+replay/refs.bib, replay/main.pdf, paper/figures/argument-map.pdf,
+paper/figures/argument-map.png, paper/figures/ceiling-coefficients.pdf, and
+paper/figures/ceiling-coefficients.png are licensed under Creative Commons
+Attribution 4.0 International (CC-BY-4.0):
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 

@@ -2,8 +2,8 @@ Readable manuscript build record
 
 Tracked manuscript: `paper/main.pdf`
 Origin baseline: 7 pages from `origin/main`
-Tracked PDF: 9 pages; 153,170 bytes
-SHA-256: `844e0abbb4092196875e586347a66703cd0482b549223b4b376cda6cadf09b02`
+Tracked PDF: 9 pages; 154,146 bytes
+SHA-256: `0555f39014fac1515280c6b38ba36b0ad3486df071ca27c41127c3a9abdf3f74`
 
 From the repository root, build with Tectonic 0.17.0. On Windows, substitute `D:/dev/tools/tectonic/tectonic.exe` for `tectonic` if needed. The output directory is outside the checkout and the shipped PDF is not overwritten.
 

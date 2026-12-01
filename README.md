@@ -2,19 +2,21 @@
 
 This paper bounds the linear pairing-onset temperature of a reciprocal reduced Eliashberg model. Under the stated branch and kernel hypotheses, its proved coefficient is $C_{21}=\sqrt{377/250}/(2\pi)$, improving the first-frequency coefficient $C_1=\sqrt{413/250}/(2\pi)$. Two independent exact rational coverings certify the finite inequality behind the proof, while finite normal solves remain numerical evidence only. The coupled optimum and a full shifted-versus-centered comparison remain open; no material measurement or general thermodynamic transition is claimed.
 
+The plot sets $\rho=1$, where $\rho=\lVert\mathcal M\rVert$ is the norm of the attractive pairing envelope's reciprocal retarded moment matrix $\mathcal M$, weighted by the channel density-of-states (DOS) heights.
+
 ![Exact bound coefficients at unit moment norm; these are bounds, not measured transition temperatures.](paper/figures/ceiling-coefficients.png)
 
 **Results at a glance**
 
-Here $T_{\rm lin}$ is the linear pairing-onset temperature, $k_B$ is Boltzmann's constant, and $\tau_{\rm lin}=k_B T_{\rm lin}$ and $\tau=k_B T$ are temperatures in energy units. $\mathcal M$ is the reciprocal retarded moment matrix, and $C_\infty\approx0.18272624777$ is the sharp scalar coefficient used for comparison. DOS means density of states, and PSD means positive semidefinite. At centered Matsubara index $n$, $s_n$ is the width and $w_n=2n+1$ is the frequency weight. For a shifted channel $x$, $Z_x(z)=z-\Sigma_x(z)$, where $z$ is complex frequency, $\Sigma_x$ is the channel self-energy, and $\xi$ is radial energy.
+Here $T$ is temperature, $T_{\rm lin}$ is the linear pairing-onset temperature, and $k_B$ is Boltzmann's constant. Their energy-unit forms are $\tau=k_B T$ and $\tau_{\rm lin}=k_B T_{\rm lin}$. $C_\infty\approx0.18272624777$ is the sharp scalar coefficient used for comparison. PSD means positive semidefinite. At centered Matsubara index $n$, $s_n$ is the width and $w_n=2n+1$ is the frequency weight. For a shifted channel $x$, $Z_x(z)=z-\Sigma_x(z)$, where $z$ is complex frequency, $\Sigma_x$ is the channel self-energy, and $\xi$ is radial energy.
 
 | Result | Conditions | Status and location |
 | :-- | :-- | :-- |
-| $\tau_{\rm lin}<C_{21}\sqrt{\rho}$, with $C_{21}=\sqrt{377/250}/(2\pi)$ and $0<\rho=\lVert\mathcal M\rVert<\infty$ in height measure | Finitely many positive-height channels; each fixed measurable DOS profile lies between zero and its essential height; nonnegative reciprocal positive-energy spectral measures; energy-independent radial vertices; an actual positive reflected branch solving the matched imaginary equation; centered even DOS with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing, or shifted channel propagators $[Z_x(z)-\xi]^{-1}$ with holomorphic upper-half-plane self-maps $Z_x$; all normal rows, including zero transfer, bounded at each tested temperature but no uniform-in-temperature bound; a larger normal kernel is allowed only when its extra normal cost dominates the pairing envelope after odd folding; bounded PSD pairing-only subtraction is allowed; symmetry-sector use preserves that sector in both propagator and envelope | **PROVED**; finite covering **CERTIFIED**. Theorem 1; Appendices A, B and C |
+| $\tau_{\rm lin}<C_{21}\sqrt{\rho}$, with $C_{21}=\sqrt{377/250}/(2\pi)$ and $0<\rho<\infty$ | Finitely many positive-height channels; each fixed measurable DOS profile lies between zero and its essential height; nonnegative reciprocal positive-energy spectral measures for the attractive pairing envelope; energy-independent radial vertices. The envelope and baseline normal kernel share the same transfer. Actual pairing may be dominated by the envelope. An actual positive reflected branch solves the imaginary equation with the total normal kernel, which must dominate the envelope after odd folding; any increment need only add nonnegative normal cost. Centered even DOS with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing, or shifted channel propagators $[Z_x(z)-\xi]^{-1}$ with holomorphic upper-half-plane self-maps $Z_x$. All normal rows, including zero transfer, are bounded at each tested temperature, but no uniform-in-temperature bound is assumed. Bounded PSD pairing-only subtraction is allowed; symmetry-sector use requires the propagator and envelope to preserve that sector. | **PROVED**; finite covering **CERTIFIED**. Theorem 1; Appendices A, B and C |
 | Finite search at $\tau=C_\infty$ and unit moment norm | Centered two-channel solves covering flat profiles, one flat and one box, unequal boxes, shells, and random reciprocal moment matrices. All 160 cases ran at 64/32 (normal/pair cutoffs); only the eight largest coarse gains were refined at 96/48 and 160/80. The equal-flat gain exceeded one only at 64/32, and the sharp flat-DOS theorem rules it out as a counterexample. Cutoff differences are empirical, not rigorous error bounds. Finite Pick positivity is necessary only and does not certify full causality. | **NUMERICAL**. Section 4; Table 2 |
-| Optimal coupled coefficient and full shifted-versus-centered comparison | Beyond the proved upper bound and finite searches | **OPEN**. Sections 4 and 5 |
+| Optimal coupled coefficient and full shifted-versus-centered comparison | The scalar coefficient gives a lower comparison; the finite search does not establish sharpness. The two-frequency transformation need not preserve DOS integrability, physical transfer, or the imaginary and relative-real equations at all frequencies, so it does not compare actual branches. | **OPEN**. Sections 4 and 5; Appendix D |
 
-[Download the manuscript PDF](paper/main.pdf) (9 pages; 153,170 bytes; SHA-256 `844e0abbb4092196875e586347a66703cd0482b549223b4b376cda6cadf09b02`). See [BUILD.txt](BUILD.txt) for the pinned build command.
+[Download the manuscript PDF](paper/main.pdf) (9 pages; 154,146 bytes; SHA-256 `0555f39014fac1515280c6b38ba36b0ad3486df071ca27c41127c3a9abdf3f74`). See [BUILD.txt](BUILD.txt) for the pinned build command.
 
 Research record: [A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches](https://supermatics.io/research/multipoint-eliashberg-ceiling).
 
@@ -26,23 +28,25 @@ For a reciprocal reduced Eliashberg model with finitely many positive-height cha
 
 `k_B T_lin < sqrt(377/250)/(2*pi) * sqrt(rho)`,
 
-where `rho` is the norm of the reciprocal moment matrix. The bound concerns linearized pairing onset on those branches. It is not a bound on the exact thermodynamic transition of a many-body Hamiltonian, and it makes no material or measurement claim.
+where `rho` is the norm of the attractive pairing envelope's reciprocal moment matrix in height measure, not a smaller signed pairing-only moment. The bound concerns linearized pairing onset on those branches. It is not a bound on the exact thermodynamic transition of a many-body Hamiltonian, and it makes no material or measurement claim.
 
 | Label | Statement | Evidence |
 | :-- | :-- | :-- |
 | PROVED | The exact bound above under the stated hypotheses | Analytic arguments in the manuscript and `replay/OPTIMUM2/RIGOR.md`, with three byte-pinned inherited inputs in `replay/SHARP-Q2/`, `replay/CENTERED-GAP/` and `replay/GENERAL/` |
 | CERTIFIED | The finite rational inequality with certified edge reserve `d_* = 247/1000`, which exceeds the reported reserve `d = 123/500` and gives strict onset | Two exact rational coverings: the primary `replay.py` with 537 leaves and the independent `independent.py` with 437 leaves plus 72 supplementary finite forms. The 72 forms are samples, not universal certificates |
 | NUMERICAL | The decimal 0.19544330695411738, the relative gap of about 7.0% to the sharp scalar constant, and a 160-row finite two-channel normal search | Floating-point evaluation and finite solves. They are not interval-certified |
-| OPEN | The full coupled sharp endpoint, the full shifted-versus-centered comparison, and any general many-body or material transition ceiling | Not claimed |
+| OPEN | The full coupled sharp endpoint, the full shifted-versus-centered comparison, and any general many-body or material transition ceiling | Not claimed. The two-frequency relaxation in Appendix D does not compare actual branches: its transformation need not preserve DOS integrability, physical transfer, or the imaginary and relative-real equations at all frequencies. |
 
 Normal frequency rows are bounded separately at each tested temperature, not uniformly in temperature. `Finite.lean` checks only finite polynomial identities and rational budgets; it does not formalize the infinite operator, the covering algorithm, the Harnack step, or the Poisson rearrangement.
+
+See the [matched-kernel clarification](replay/OPTIMUM2/RIGOR-CLARIFICATION.md) for the scope of the normal equation in the pinned proof note.
 
 ## Layout
 
 | Path | Contents |
 | :-- | :-- |
 | `paper/` | Manuscript PDF `main.pdf`, source `main.tex`, bibliography `refs.bib`, and figure sources and exports |
-| `replay/` | The complete reviewed source bundle, byte for byte, with its pin manifests `PINS.json` and `SOURCE-PINS.json` |
+| `replay/` | The byte-pinned reviewed source bundle with `PINS.json` and `SOURCE-PINS.json`, plus the separate matched-kernel clarification |
 | `replay/OPTIMUM2/` | `replay.py`, `independent.py`, `Finite.lean`, `RIGOR.md`, `closure.json`, the numerical search `search.py` with its `SEARCH.json` and `SEARCH.txt` |
 | `replay/SHARP-Q2/`, `replay/CENTERED-GAP/`, `replay/GENERAL/`, `replay/OPTIMUM/` | Inherited analytic inputs and the earlier note that the replays read at these sibling paths |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | An empty-dependency Lean package pinning Lean 4.35.0 |
@@ -102,6 +106,6 @@ printf 'PASS Tectonic (exit 0): %s/main.pdf\n' "$build_dir"
 
 ## Licenses and provenance
 
-Replay code, the finite Lean file and proof documentation are licensed under Apache-2.0. The manuscript source, bibliography and PDF are licensed under CC-BY-4.0. The license exceptions are stated in `LICENSE`.
+Replay code, the finite Lean file, proof documentation, and the figure generator `paper/figures/build_figures.py` are licensed under Apache-2.0. The manuscript sources, bibliographies, PDFs, and PDF and PNG figure exports are licensed under CC-BY-4.0. See [LICENSE](LICENSE) for the exact paths.
 
 AI agents generated proofs, certificates, code, and manuscript drafts and edits under D. Rens' direction and review.
