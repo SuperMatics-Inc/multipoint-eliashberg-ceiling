@@ -2,6 +2,12 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[section]{placeins}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -12,14 +18,76 @@
 \newcommand*{\OPTIMUMREPO}{https://github.com/SuperMatics-Inc/multipoint-eliashberg-ceiling}
 \newcommand{\ifstaged}[3]{\ifx#1\empty #3\else #2\fi}
 \title{A $\sqrt{377/250}/(2\pi)$ moment-norm ceiling for causal multichannel Eliashberg branches}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{19 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We improve a moment-norm ceiling for a reciprocal reduced Eliashberg model with channel-dependent bounded densities of states. The argument retains the first twenty unavoidable head-to-tail contributions and combines them with a sharper two-head matrix estimate. Two independent exact rational coverings certify the remaining inequality. On centered normal branches, and on shifted branches with a channel-wise causal radial propagator, the resulting strict coefficient is $\sqrt{377/250}/(2\pi)$, approximately $0.19544330695$. The optimal coefficient remains between the sharp scalar constant $C_\infty$ and this upper bound. A finite two-channel search finds no certified counterexample to the scalar coefficient. The distinction between a causal constraint on a few DOS averages and an actual self-consistent normal branch remains essential.
+We improve a moment-norm ceiling for a reciprocal reduced Eliashberg model with channel-dependent bounded densities of states. The argument retains the first twenty unavoidable head-to-tail contributions and combines them with a sharper two-head matrix estimate. Two independent exact rational coverings certify the remaining inequality. On centered normal branches, and on shifted branches with a channel-wise causal radial propagator, the resulting strict coefficient is $\sqrt{377/250}/(2\pi)$, approximately $0.19544330696$. The optimal coefficient remains between the sharp scalar constant $C_\infty$ and this upper bound. A finite two-channel search finds no certified counterexample to the scalar coefficient. The distinction between a causal constraint on a few DOS averages and an actual self-consistent normal branch remains essential.
 The remaining relative gap $(C_{21}-C_\infty)/C_\infty$ is approximately $7.0\%$; neither endpoint comparison establishes the sharp coupled coefficient.
 \end{abstract}
+
+\section{Overview}
+The paper asks how much a reciprocal retarded pairing interaction can raise the linear instability temperature of a coupled-channel Eliashberg branch when the channels have different densities of states. This matters because reducing a channel's density-of-states weight weakens both the pairing term and the normal mass that opposes it. A bound for one scalar channel therefore does not automatically settle the coupled problem.
+
+For a specified positive reflected normal branch, we prove a strict upper bound in terms of the norm $\rho=\|\mathcal M\|$ of its reciprocal retarded moment matrix $\mathcal M$, measured with the channel density-of-states heights. Write $\tau=k_BT$ and $\tau_{\mathrm{lin}}=k_BT_{\mathrm{lin}}$. The headline result is
+\begin{equation}
+\tau_{\mathrm{lin}}<C_{21}\sqrt{\rho},\qquad C_{21}=\frac{\sqrt{377/250}}{2\pi}\approx0.19544330696.
+\label{eq:overview-ceiling}
+\end{equation}
+The proof combines a sharper two-head estimate with twenty retained head-to-tail contributions and two independent exact rational coverings. Figure~\ref{fig:argument-map} maps this argument; it is a schematic, not numerical data.
+Here $b_{n,x}$ denotes the height-normalized DOS Poisson average at Matsubara frequency $n$ in channel $x$.
+
+
+For comparison, the preceding first-frequency argument gives $C_1=\sqrt{413/250}/(2\pi)$. At $\rho=1$, both exact coefficients are upper bounds, not measured transition temperatures.
+\begin{equation}
+C_1=\frac{\sqrt{413/250}}{2\pi},\qquad C_{21}=\frac{\sqrt{377/250}}{2\pi}.
+\label{eq:overview-coefficients}
+\end{equation}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/argument-map.pdf}
+\caption{Proof map for the strict ceiling in Eq.~\eqref{eq:overview-ceiling}: the branch class constrains normalized normal weights, which enter the moment matrix and its norm before the exact rational reserve yields the onset bound. Schematic based on the model and proof in \texttt{paper/main.tex}; no data are plotted. Figure source: \texttt{paper/figures/build\_figures.py}.}
+\label{fig:argument-map}
+\end{figure}
+Figure~\ref{fig:coefficients} compares the exact coefficients in Eq.~\eqref{eq:overview-coefficients} at $\rho=1$.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/ceiling-coefficients.pdf}
+\caption{Bound coefficients from Eq.~\eqref{eq:overview-coefficients} at $\rho=1$, evaluated from the exact formulas and rounded upward to eleven decimal places. The lines show the upper bounds, not measurements. Source formulas: \texttt{paper/main.tex}, Introduction and Theorem~\ref{thm:ceiling}; vector and PNG exports are generated by \texttt{paper/figures/build\_figures.py}.}
+\label{fig:coefficients}
+\end{figure}
+The coefficient $C_{21}$ is not shown to be optimal. The sharp scalar result supplies a lower comparison $C_\infty$ \cite{finite,gsi}, but the optimal coupled coefficient and a full shifted-versus-centered comparison remain open. A finite search found a tiny late-cutoff excess only for the flat-DOS case already covered by the scalar theorem; that numerical difference is not an error bound. No prediction or measurement is claimed. The result concerns linear onset on the stated normal branch, not the exact thermodynamic transition of every electron Hamiltonian.
+
+For centered profiles, $s_n$ denotes the width at Matsubara frequency $n$ and $w_n=2n+1$. A shifted branch uses $Z_x(z)=z-\Sigma_x(z)$ for its channel radial propagator; it must be a holomorphic self-map of the upper half-plane, representing $(Z_x(z)-\xi)^{-1}$. The conditions in the table are part of the theorem, not optional approximations.
+
+\subsection{Results at a glance}
+Table~\ref{tab:overview-results} collects the proved ceiling, the finite numerical search, and the open comparisons while retaining their scope.
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Results at a glance. The status words match the manuscript's evidence labels.}
+\label{tab:overview-results}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.18\linewidth}|>{\raggedright\arraybackslash}p{0.58\linewidth}|>{\raggedright\arraybackslash}p{0.18\linewidth}|}
+\hline
+\textbf{Result} & \textbf{Conditions and scope} & \textbf{Status and location} \\
+\hline
+Strict branch-onset ceiling $\tau_{\mathrm{lin}}<C_{21}\sqrt{\rho}$, with $C_{21}$ as in Eq.~\eqref{eq:overview-ceiling}. & Finitely many positive-height channels with fixed measurable DOS profiles bounded by their essential heights; nonnegative reciprocal positive-energy spectral measures; radial-energy-independent transfers; finite positive $\rho=\|\mathcal M\|$ in height measure. The actual positive reflected branch solves the matched imaginary equation. Centered branch: even DOS, with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing. Shifted branch: for each channel, $Z_x(z)=z-\Sigma_x(z)$ is a holomorphic upper-half-plane self-map representing the radial propagator $(Z_x(z)-\xi)^{-1}$. At each tested temperature all normal rows, including zero transfer, are bounded; no uniform-in-temperature bound is assumed. A larger normal kernel is admitted only when its extra normal cost dominates the pairing envelope after odd folding. Bounded PSD pairing-only subtraction is allowed. A symmetry-sector use requires its propagator and envelope to preserve that sector. & \textbf{PROVED}; covering \textbf{CERTIFIED}. Theorem~\ref{thm:ceiling}; Appendices A, B and C. \\
+\hline
+Finite two-channel search at $\tau=C_\infty$ and unit moment norm. & 160 finite centered two-channel normal solves over flat DOS, one flat and one box, unequal boxes, shells, and random reciprocal moment matrices; normal/pair cutoffs 64/32, 96/48, and 160/80. The late cutoff difference is empirical, not a rigorous error bound. The known flat-DOS theorem rules out the tiny equal-flat excess as a counterexample. & \textbf{NUMERICAL}. Section~\ref{sec:search}; Table~\ref{tab:cutoff-search}. \\
+\hline
+Optimal coupled coefficient and full shifted-versus-centered onset comparison. & The finite Pick test is necessary only; no certified causal nonflat counterexample was found, and no absence theorem follows from the finite search. The sharp scalar coefficient is a lower comparison, not a proof of coupled sharpness. & \textbf{OPEN}. Sections~\ref{sec:search} and \ref{sec:boundaries}. \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Proof sketch.} The proof bounds the two-head matrix, completes squares for the twenty mixed tail contributions, then certifies the remaining reserve at all twenty-two breakpoints of the piecewise-linear bound on an exhaustive rational covering. A positive moment resolvent transfers this edge inequality to the onset ceiling. The full derivation and both independent coverings are in Appendices A, B and C.
+\paragraph{Organisation.} The main text states the branch hypotheses, proves the strict ceiling and reports the finite search. Appendices A, B, and C give the derivation and independent rational covering certificates; Appendix D records the two-frequency Poisson relaxation. The supporting-material note, disclosure, and references follow.
 
 \section{Introduction}
 A moment ceiling in Eliashberg theory concerns the linear instability of a specified normal branch. It is not a bound on the exact thermodynamic transition of every electron Hamiltonian. The sharp scalar result uses the total retarded glue moment and the essential height of the electronic density of states \cite{finite,gsi}. Its extension to coupled channels with distinct energy-dependent DOS profiles has a separate difficulty: lowering a DOS weight weakens both pairing and the normal mass that opposes it.
@@ -30,7 +98,7 @@ Dolgov and Golubov \cite{dolgov} showed that, for attractive multiband interacti
 
 All mathematical statements are \textbf{PROVED} under their explicit hypotheses, with the finite covering inequality \textbf{CERTIFIED} by exact rational replay. Decimal evaluations and finite normal solves are \textbf{NUMERICAL}. The labels refer to mathematical or computational evidence, not to measurements.
 
-\section{Model and branch hypotheses}
+\section{Model and branch hypotheses}\label{sec:hypotheses}
 Use finitely many positive-height channels with height measure $d\eta$. The reciprocal nonnegative positive-energy measures $d\mathfrak m_{xy}(E)$ define a moment matrix $\mathcal M$ with norm $0<\rho<\infty$. Radial vertices are energy independent. At each tested temperature the normal frequency rows, including zero transfer, are bounded. No common temperature-independent row bound is assumed. Each DOS is a fixed measurable profile between zero and its essential height.
 
 An actual positive reflected normal branch solves the matched imaginary equation. The centered even-profile class uses the established width cone $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing. In the shifted class, $Z_x(z)=z-\Sigma_x(z)$ is a holomorphic upper-half-plane self-map, representing each radial propagator $(Z_x(z)-\xi)^{-1}$. Passivity of the glue alone does not prove this branch property. A larger normal kernel is allowed only through odd-folded dominance of the pairing envelope. Bounded PSD pairing-only subtraction is harmless. A symmetry-sector application requires its propagator and envelope to preserve that sector.
@@ -64,6 +132,7 @@ The folded stability form is
 This fixes the ordered-edge factor one half and retains the negative normal mass cancellation. The moment norm is taken in height measure, not as an angular average or a signed pairing-channel moment.
 
 \begin{theorem}[Multipoint moment-norm ceiling]
+\label{thm:ceiling}
 Under the preceding model and branch hypotheses,
 \[
  \tau_{\rm lin}<C_{21}\sqrt\rho,\qquad C_{21}=\frac{\sqrt{377/250}}{2\pi}.
@@ -71,6 +140,36 @@ Under the preceding model and branch hypotheses,
 The calculated value is approximately $0.19544330695$. Since $377/250<413/250$, this improves the first-frequency bound. The optimal coefficient remains \textbf{OPEN} in $[C_\infty,C_{21}]$.
 \end{theorem}
 
+
+\section{A lower-side test and the shifted question}\label{sec:search}
+If a positive-width DOS average $b_0$ equals one, the DOS is full height almost everywhere and every $b_m$ is one. A full-head, suppressed-tail extremizer is not an actual normal DOS branch. The flat-DOS family is already covered by the sharp angular theorem \cite{gsi}.
+
+A \textbf{NUMERICAL} search solved 160 finite centered two-channel normal equations at $\tau=C_\infty$, with unit moment norm. It included flat DOS, one flat and one box, unequal boxes, shells and random reciprocal moment matrices. The greatest coarse gain was a tiny excess in the equal-channel flat case:
+Table~\ref{tab:cutoff-search} records the three computed cutoff pairs for the equal-channel flat case.
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Normal and pairing cutoffs with computed gains at $\tau=C_\infty$ and unit moment norm. These are numerical results, not error bounds.}
+\label{tab:cutoff-search}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{0.28\linewidth}|>{\raggedright\arraybackslash}p{0.28\linewidth}|>{\raggedright\arraybackslash}p{0.34\linewidth}|}
+\hline
+Normal cutoff & Pair cutoff & Computed gain \\
+\hline
+64 & 32 & 1.0000000139673306 \\
+96 & 48 & 0.9999999987746481 \\
+160 & 80 & 0.9999999909813821 \\
+\hline
+\end{tabular}
+\end{table}
+The late change is about $7.8\times10^{-9}$, an empirical cutoff difference rather than a rigorous error. This candidate is \textbf{KILLED} as a counterexample by the known flat theorem. Six-point Pick positivity was tested only as a necessary condition; it does not certify full causal continuation. No certified causal nonflat counterexample was found, and no absence theorem follows from the finite search.
+
+\section{Evidence and boundaries}\label{sec:boundaries}
+The distribution contains both rational coverings, fourteen guarded sign, coefficient, mass, coverage and units mutants, finite Lean 4 lemmas, the complete proof and three byte-pinned inherited analytic inputs. Lean checks polynomial identities and rational budgets only. It does not formalize the infinite operator, the covering algorithm, Harnack or the Poisson rearrangement. The scalar lower endpoint is imported from its existing sharp soft family, not newly fitted.
+
+\textbf{[INFERENCE] prior-work assessment.} We reuse the verified predecessor dossier and its targeted metadata search covering 19 September through 19 November 2026. That is not an exhaustive novelty check. The harmonic and matrix tools are classical; no priority claim is made. The added comparison with Dolgov and Golubov \cite{dolgov} was checked against their full text. This refinement does not settle the sharp coupled coefficient or establish a general many-body ceiling.
+
+\appendix
 \section{A sharper head estimate}
 When both frequency-zero weights are one, normalization by $B_r$ gives
 \[
@@ -96,6 +195,7 @@ The older bound $H_0\succeq[t/(1+t)]I$ follows by dropping the positive beta squ
 
 For arbitrary head weights, keep v fixed and average four independent endpoint masks. The unnormalized edge quadratic is separately affine in the two weights. A sole active head has reserve 1; both active heads have reserve $e_2$. Thus the x-head receives $1-b_{0,y}+e_2b_{0,y}$ before mixed completions. On a loop use two endpoint copies before identifying the actual profiles. This reproduces products of weights, not their first powers.
 
+\Needspace{8\baselineskip}
 \section{Twenty unavoidable mixed contributions}
 The reflected tail Hankel matrix $k_{n+m+1}/\sqrt{w_nw_m}$, $n,m\ge1$, has norm below $q=33/500$. Schur weights $w_n^{-1/2}$ give the largest soft row at n=1:
 \[
@@ -154,21 +254,7 @@ Include the required frequencies with zero trial amplitudes if absent, but retai
  Q\ge\left[1-\frac{2(1-d_*)R'}{(2\pi\tau)^2}\right]\|g\|^2.
 \]
 Let $R'\downarrow\rho$. At every temperature with $(2\pi\tau)^2\ge(1507/1000)\rho$, the bare gap is at least $1/1507$. The width comparison gives a symmetrized gap at least $1/[1507(1+R(\tau))]$, where the normal row bound $R(\tau)$ need only be finite at that temperature. Thus the entire higher-temperature interval is stable. Since $1507/1000<2(1-d)=377/250$, its lower endpoint lies strictly below the reported ceiling. No uniform-in-temperature row bound is used. Odd-folded extra normal mass and PSD subtraction add positive costs.
-
-\section{A lower-side test and the shifted question}
-If a positive-width DOS average $b_0$ equals one, the DOS is full height almost everywhere and every $b_m$ is one. A full-head, suppressed-tail extremizer is not an actual normal DOS branch. The flat-DOS family is already covered by the sharp angular theorem \cite{gsi}.
-
-A \textbf{NUMERICAL} search solved 160 finite centered two-channel normal equations at $\tau=C_\infty$, with unit moment norm. It included flat DOS, one flat and one box, unequal boxes, shells and random reciprocal moment matrices. The greatest coarse gain was a tiny excess in the equal-channel flat case:
-\[
-\begin{array}{c|c|c}
-\text{normal cutoff}&\text{pair cutoff}&\text{gain}\\\hline
-64&32&1.0000000139673306\\
-96&48&0.9999999987746481\\
-160&80&0.9999999909813821
-\end{array}
-\]
-The late change is about $7.8\times10^{-9}$, an empirical cutoff difference rather than a rigorous error. This candidate is \textbf{KILLED} as a counterexample by the known flat theorem. Six-point Pick positivity was tested only as a necessary condition; it does not certify full causal continuation. No certified causal nonflat counterexample was found, and no absence theorem follows from the finite search.
-
+\section{Two-frequency Poisson relaxation}
 \begin{proposition}[Two-frequency Poisson relaxation]
 Every causal first Matsubara pair obeys
 \[
@@ -177,16 +263,11 @@ Every causal first Matsubara pair obeys
 Centered points i and 3i with an even interval DOS attain this relaxed boundary. This does not compare full self-consistent onset temperatures.
 \end{proposition}
 \begin{proof}
-Schwarz--Pick bounds the output pseudohyperbolic distance by $1/2$. A real-boundary Mobius automorphism sends the ordered pair to i and ih, $1\le h\le3$. Harmonic-measure invariance preserves both averages and the DOS box constraint; even symmetrization preserves the canonical averages.
+Schwarz-Pick bounds the output pseudohyperbolic distance by $1/2$. A real-boundary Mobius automorphism sends the ordered pair to i and ih, $1\le h\le3$. Harmonic-measure invariance preserves both averages and the DOS box constraint; even symmetrization preserves the canonical averages.
 
 At fixed first average, the central interval $[-W,W]$, $W=\tan(\pi b_0/2)$, minimizes the second. The second-to-first Poisson density ratio increases with absolute energy. Subtract the interval indicator from a competing DOS and multiply by $q_{ih}-cq_i$, where $c=q_{ih}(W)/q_i(W)$. The product is nonnegative both inside and outside the interval, and the first-average term integrates to zero. The interval's second average is $(2/\pi)\arctan(W/h)$, minimized at h=3. The largest difference occurs at $W=\sqrt h$ and at h=3 equals $1/3$. Limits cover the endpoints.
 \end{proof}
 The boundary transformation need not preserve DOS integrability, the physical transfer, or the imaginary and relative-real equations at all frequencies. Full shifted-versus-centered comparison is \textbf{OPEN}, as is the sharp coupled coefficient.
-
-\section{Evidence and boundaries}
-The distribution contains both rational coverings, fourteen guarded sign, coefficient, mass, coverage and units mutants, finite Lean 4 lemmas, the complete proof and three byte-pinned inherited analytic inputs. Lean checks polynomial identities and rational budgets only. It does not formalize the infinite operator, the covering algorithm, Harnack or the Poisson rearrangement. The scalar lower endpoint is imported from its existing sharp soft family, not newly fitted.
-
-\textbf{[INFERENCE] prior-work assessment.} We reuse the verified predecessor dossier and its targeted metadata search covering 19 September through 19 November 2026. That is not an exhaustive novelty check. The harmonic and matrix tools are classical; no priority claim is made. The added comparison with Dolgov and Golubov \cite{dolgov} was checked against their full text. This refinement does not settle the sharp coupled coefficient or establish a general many-body ceiling.
 
 \section*{Supporting material and disclosure}
 \ifstaged{\OPTIMUMDOI}{\noindent Article DOI: \expandafter\DOI\expandafter{\OPTIMUMDOI}\par}{}

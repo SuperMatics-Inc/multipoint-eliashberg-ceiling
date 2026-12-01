@@ -1,4 +1,18 @@
 # A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches
+
+This paper bounds the linear pairing-onset temperature of a reciprocal reduced Eliashberg model. Under the stated branch and kernel hypotheses, its proved coefficient is $C_{21}=\sqrt{377/250}/(2\pi)$, improving the first-frequency coefficient $C_1=\sqrt{413/250}/(2\pi)$. Two independent exact rational coverings certify the finite inequality behind the proof, while finite normal solves remain numerical evidence only. The coupled optimum and a full shifted-versus-centered comparison remain open; no material measurement or general thermodynamic transition is claimed.
+
+![Exact bound coefficients at unit moment norm; these are bounds, not measured transition temperatures.](paper/figures/ceiling-coefficients.png)
+
+**Results at a glance**
+
+| Result | Conditions | Status and location |
+| :-- | :-- | :-- |
+| $\tau_{\rm lin}<C_{21}\sqrt{\rho}$, with $C_{21}=\sqrt{377/250}/(2\pi)$ and $0<\rho=\|\mathcal M\|<\infty$ measured in height measure | Finitely many positive-height channels; fixed measurable DOS profiles between zero and essential height; nonnegative reciprocal positive-energy measures; energy-independent radial vertices; a positive reflected branch solving the matched imaginary equation; centered even DOS with $s_n/w_n$ nonincreasing and $w_ns_n$ nondecreasing, or shifted channel propagators $[Z_x(z)-\xi]^{-1}$ with holomorphic upper-half-plane self-maps $Z_x$; all normal rows, including zero transfer, bounded at each tested temperature but no uniform-in-temperature bound; a larger normal kernel is allowed only when its extra normal cost dominates the pairing envelope after odd folding; bounded PSD pairing-only subtraction is allowed; symmetry-sector use preserves that sector in both propagator and envelope | **PROVED**; finite covering **CERTIFIED**. Theorem 1; Appendices A, B and C |
+| 160 finite centered two-channel normal solves at $\tau=C_\infty$ and unit moment norm | Flat DOS, one flat and one box, unequal boxes, shells, and random reciprocal moment matrices; normal/pair cutoffs 64/32, 96/48, and 160/80. The late cutoff difference is empirical, not a rigorous error bound. The known flat-DOS theorem rules out the tiny equal-flat excess as a counterexample. | **NUMERICAL**. Section 4; Table 2 |
+| Optimal coupled coefficient and full shifted-versus-centered comparison | Beyond the proved upper bound and finite searches | **OPEN**. Sections 4 and 5 |
+Readable manuscript build: the `origin/main` PDF has 7 pages; this local revision has 9 pages. The reviewed PDF is `_readable/main.pdf` (157,102 bytes; SHA-256 `5af5fddc5c1a2851ca48bd7c3d57559e20645e2394f70892dbb7f032e0b1fbaa`), built with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1795046400`. The PDF is intentionally untracked.
+
 Research record: [A √(377/250)/(2π) moment-norm ceiling for causal multichannel Eliashberg branches](https://supermatics.io/research/multipoint-eliashberg-ceiling).
 
 `paper/main.tex` and `paper/refs.bib` are the source of the preprint. The paper is [10.5281/zenodo.24374032](https://doi.org/10.5281/zenodo.24374032), with [replay supplement 10.5281/zenodo.24374034](https://doi.org/10.5281/zenodo.24374034) and this [source repository](https://github.com/SuperMatics-Inc/multipoint-eliashberg-ceiling). It strengthens the published predecessor [10.5281/zenodo.24372930](https://doi.org/10.5281/zenodo.24372930) and relies on the sharp scalar result of the finite-band companion [preprint](https://doi.org/10.5281/zenodo.24364879) and its [supplement](https://doi.org/10.5281/zenodo.24364881). The preprint has not been peer reviewed.
@@ -12,7 +26,7 @@ For a reciprocal reduced Eliashberg model with finitely many positive-height cha
 where `rho` is the norm of the reciprocal moment matrix. The bound concerns linearized pairing onset on those branches. It is not a bound on the exact thermodynamic transition of a many-body Hamiltonian, and it makes no material or measurement claim.
 
 | Label | Statement | Evidence |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | PROVED | The exact bound above under the stated hypotheses | Analytic arguments in the manuscript and `replay/OPTIMUM2/RIGOR.md`, with three byte-pinned inherited inputs in `replay/SHARP-Q2/`, `replay/CENTERED-GAP/` and `replay/GENERAL/` |
 | CERTIFIED | The finite rational inequality with certified edge reserve `d_* = 247/1000`, which exceeds the reported reserve `d = 123/500` and gives strict onset | Two exact rational coverings: the primary `replay.py` with 537 leaves and the independent `independent.py` with 437 leaves plus 72 supplementary finite forms. The 72 forms are samples, not universal certificates |
 | NUMERICAL | The decimal 0.19544330695411738, the relative gap of about 7.0% to the sharp scalar constant, and a 160-row finite two-channel normal search | Floating-point evaluation and finite solves. They are not interval-certified |
@@ -23,14 +37,14 @@ Normal frequency rows are bounded separately at each tested temperature, not uni
 ## Layout
 
 | Path | Contents |
-| --- | --- |
+| :-- | :-- |
 | `paper/` | Released manuscript source `main.tex` and its bibliography `refs.bib` |
 | `replay/` | The complete reviewed source bundle, byte for byte, with its pin manifests `PINS.json` and `SOURCE-PINS.json` |
 | `replay/OPTIMUM2/` | `replay.py`, `independent.py`, `Finite.lean`, `RIGOR.md`, `closure.json`, the numerical search `search.py` with its `SEARCH.json` and `SEARCH.txt` |
 | `replay/SHARP-Q2/`, `replay/CENTERED-GAP/`, `replay/GENERAL/`, `replay/OPTIMUM/` | Inherited analytic inputs and the earlier note that the replays read at these sibling paths |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | An empty-dependency Lean package pinning Lean 4.35.0 |
 
-`replay/main.tex`, `replay/refs.bib` and `replay/main.pdf` are the admitted pre-DOI source and its build (SHA-256 `17097afada28b456c70a07cecf6aa1ea6fc98b358ff8baa4bd9cb9a7459cce6e`, `c0031a8c9ec50d8c24b538d590fef28a0d21c8d38ad31264ad70c0a12342275e` and `393ab67e5b3918eae19b56553e8c1b8037f73e828c256bf52a047e260b488ca5`) and are kept byte for byte so that the admission pins stay valid. `paper/main.tex` differs from `replay/main.tex` by publication metadata (the predecessor DOI, three identifier macros for this release, and a short supporting-material section) and by one added introduction paragraph that cites Dolgov and Golubov, Physical Review B 77, 214526 (2008). `paper/refs.bib` differs from `replay/refs.bib` only by that added `dolgov` entry. No theorem, coefficient or hypothesis changed. The `replay/OPTIMUM2/verify.py` and `clean_copy.py` drivers are Windows-host tools with hard-coded local paths. They are kept unchanged; the commands below are their portable equivalent.
+`replay/main.tex`, `replay/refs.bib` and `replay/main.pdf` are the admitted pre-DOI source and its build (SHA-256 `17097afada28b456c70a07cecf6aa1ea6fc98b358ff8baa4bd9cb9a7459cce6e`, `c0031a8c9ec50d8c24b538d590fef28a0d21c8d38ad31264ad70c0a12342275e` and `393ab67e5b3918eae19b56553e8c1b8037f73e828c256bf52a047e260b488ca5`); they remain byte for byte so that their admission pins stay valid. `paper/main.tex` adds a plain-language Overview, a scope-preserving results table, a proof sketch and two figures before the technical introduction. It keeps the original theorem-like statements and organizes the existing lower-side search, evidence discussion, Poisson result and derivations for the readable presentation. A comparison with `origin/main` extracts both theorem-like environments, normalizes whitespace and references, and finds an empty diff; the mathematical coefficient and hypotheses are unchanged. `paper/refs.bib` differs from `replay/refs.bib` only by the existing `dolgov` entry for the cited comparison. The `replay/OPTIMUM2/verify.py` and `clean_copy.py` drivers are Windows-host tools with hard-coded local paths. They are kept unchanged; the commands below are their portable equivalent.
 
 ## Replay
 
@@ -39,6 +53,7 @@ The two Python replays use only the standard library. From a **clean checkout** 
 ```sh
 set -eu
 export PYTHONDONTWRITEBYTECODE=1
+export SOURCE_DATE_EPOCH=1795046400
 cd replay/OPTIMUM2
 
 out=$(python -I -B replay.py)
@@ -76,7 +91,8 @@ lean Finite.lean
 printf 'PASS Lean Finite.lean (exit 0)\n'
 
 cd ../../paper
-tectonic --keep-logs main.tex
+mkdir -p ../_readable
+tectonic -X compile main.tex --keep-logs --outdir ../_readable
 printf 'PASS Tectonic (exit 0)\n'
 ```
 

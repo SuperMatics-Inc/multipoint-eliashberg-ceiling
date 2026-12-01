@@ -10,6 +10,7 @@ license: Apache-2.0
 authors:
   - family-names: Rens
     given-names: Davis
+    email: davisrens@gmail.com
     affiliation: SuperMatics Inc.
     orcid: https://orcid.org/0000-0001-5839-5197
 preferred-citation:
@@ -20,5 +21,6 @@ preferred-citation:
   authors:
     - family-names: Rens
       given-names: Davis
+      email: davisrens@gmail.com
       affiliation: SuperMatics Inc.
       orcid: https://orcid.org/0000-0001-5839-5197

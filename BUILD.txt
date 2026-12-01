@@ -1,0 +1,15 @@
+Readable manuscript build record
+
+Reviewed PDF: `_readable/main.pdf`
+Origin baseline: 7 pages from `origin/main`
+Readable revision: 9 pages; 157,102 bytes
+SHA-256: `5af5fddc5c1a2851ca48bd7c3d57559e20645e2394f70892dbb7f032e0b1fbaa`
+
+Build with `D:/dev/tools/tectonic/tectonic.exe` (Tectonic 0.17.0) and `SOURCE_DATE_EPOCH=1795046400`, using the manuscript command in `README.md`:
+
+```sh
+cd paper
+D:/dev/tools/tectonic/tectonic.exe -X compile main.tex --keep-logs --outdir ../_readable
+```
+
+The build log reports 0 overfull boxes, 0 underfull boxes, 0 undefined references, 0 undefined citations and 0 missing characters. All 9 pages were rendered at 2x resolution to `_readable/final-pages-2x-readable/` and visually reviewed. The PDF is intentionally untracked.
